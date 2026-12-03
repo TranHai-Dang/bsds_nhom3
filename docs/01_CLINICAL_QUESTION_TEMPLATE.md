@@ -17,39 +17,40 @@ Thay mỗi `[ĐIỀN ...]` bằng nội dung. Mục không áp dụng ghi `Khôn
 
 **Các bên liên quan** (ai hưởng lợi hoặc chịu tác động)
 
-[ĐIỀN M1: các bên liên quan]
+Người cao tuổi có nguy cơ té ngã, nhân viên y tế, kỹ 
 
 ## Câu hỏi
 
 **Quần thể** (đối tượng và tiêu chí chọn, loại)
 
-[ĐIỀN M1: quần thể]
+Toàn bộ các chuỗi tín hiệu IMU 9 kênh hợp lệ (200 Hz, gắn thắt lưng) từ 38 người tham gia trong bộ dữ liệu chuẩn SisFall, gồm 19 hoạt động ADL và 15 kịch bản té ngã.
 
 **Can thiệp hoặc phơi nhiễm** (PICO hoặc PECO; phép đo mới nếu là nghiên cứu đo lường)
 
-[ĐIỀN M1: can thiệp hoặc phơi nhiễm]
+Quy trình lọc thông thấp ở tần số cắt fc=6Hz, kết hợp tối ưu kích thước cửa sổ trượt, biến đổi Yeo-Johnson và huấn luyện các mô hình Học máy (Logistic Regression, Random Forest, LightGBM, XGBoost).
 
 **So sánh** (nhóm hoặc phương pháp tham chiếu)
 
-[ĐIỀN M1: so sánh]
+Quy trình đối chiếu sử dụng bộ lọc thông thấp tại ngưỡng tiêu chuẩn fc=20Hz (mô hình XGBoost_Baseline_20Hz) đánh giá trên cùng tập kiểm thử.  
 
 **Kết cục** (biến đo, đơn vị, thời điểm)
 
-[ĐIỀN M1: kết cục]
+Hiệu năng phân loại nhị phân (Té ngã vs. ADL) đánh giá tại mỗi cửa sổ trượt trên tập kiểm thử, đo bằng F1-score, Độ nhạy (Sensitivity), Độ đặc hiệu (Specificity) và AUROC/AUPRC
 
 **Câu hỏi nghiên cứu** (một câu hỏi chính)
 
-[ĐIỀN M1: câu hỏi nghiên cứu]
+Trên bộ dữ liệu SisFall, việc áp dụng bộ lọc thông thấp tại fc = 6Hz kết hợp biến đổi Yeo-Johnson có cải thiện hoặc duy trì hiệu năng phát hiện té ngã (F1-score, độ nhạy, độ đặc hiệu) so với ngưỡng lọc đối chiếu fc = 20Hz hay không? 
 
 ## Giả thuyết và tác động
 
 **Giả thuyết H0 và Ha** (nếu câu hỏi là ước lượng, nêu đại lượng cần ước lượng và ngưỡng chấp nhận)
 
-[ĐIỀN M2: giả thuyết h0 và ha]
+Giả thuyết không (H0): Không có sự khác biệt có ý nghĩa thống kê về hiệu năng phân loại giữa fc = 6 Hzvà fc = 20  (Delta{Metric} = 0). 
+Giả thuyết đối (Ha): Lọc ở fc = 6 Hz tạo ra sự khác biệt có ý nghĩa thống kê (Delta{Metric} \ 0), giảm báo động giả ở nhóm ADL trong khi vẫn duy trì độ nhạy đạt ngưỡng chấp nhận (Sensitivity >= 95).
 
 **Tác động kỳ vọng** (kết quả giúp cải thiện điều gì, trong giới hạn nào)
 
-[ĐIỀN M2: tác động kỳ vọng]
+Xác định ngưỡng lọc tối ưu fc = 6 giúp giảm cảnh báo giả và tiết kiệm tài nguyên tính toán khi triển khai mô hình lên thiết bị đeo nhúng.
 
 ## Tiêu chí đạt
 
