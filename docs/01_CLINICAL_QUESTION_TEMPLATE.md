@@ -13,7 +13,7 @@ Thay mỗi `[ĐIỀN ...]` bằng nội dung. Mục không áp dụng ghi `Khôn
 
 **Bối cảnh** (thực trạng y tế hoặc kỹ thuật và khoảng trống tri thức)
 
-[ĐIỀN M1: bối cảnh]
+Các hệ thống phát hiện té ngã dùng cảm biến quán tính (IMU) thường lọc thông thấp ở fc = 20 Hz, dễ giữ lại nhiễu xung từ sinh hoạt hằng ngày (ADL) gây báo động giả. Chưa rõ việc hạ tần số cắt xuống fc = 6 Hz kết hợp biến đổi Yeo-Johnson có giảm được báo động giả mà vẫn giữ vững độ nhạy so với mốc 20 Hz hay không.
 
 **Các bên liên quan** (ai hưởng lợi hoặc chịu tác động)
 
