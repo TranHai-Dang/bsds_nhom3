@@ -1,11 +1,11 @@
 # Thông tin dự án. Không ghi họ tên, mã số sinh viên hay email ở đây.
-title: "[Differentiating Falls From Daily Activity]"
+title: "Differentiating Falls From Daily Activity"
 milestone: M1            # mốc đang làm: M1, M2, M3, M4
 members:                 # mã nội bộ do nhóm đặt
   - id: TV1
     github: "https://github.com/leanhai2579-jpg"
   - id: TV2
     github: "https://github.com/TranHai-Dang"
-chapters: []             # chương giáo trình liên quan, ví dụ [3]
-data_type: ""            # synthetic | open | restricted
+chapters: [3]             # chương giáo trình liên quan, ví dụ [3]
+data_type: "open"            # synthetic | open | restricted
 sharing: private         # private | public
