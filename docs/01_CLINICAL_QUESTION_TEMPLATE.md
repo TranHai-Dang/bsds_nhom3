@@ -46,7 +46,7 @@ Trên bộ dữ liệu SisFall, việc áp dụng bộ lọc thông thấp tại
 **Giả thuyết H0 và Ha** (nếu câu hỏi là ước lượng, nêu đại lượng cần ước lượng và ngưỡng chấp nhận)
 
 Giả thuyết không (H0): Không có sự khác biệt có ý nghĩa thống kê về hiệu năng phân loại giữa fc = 6 Hzvà fc = 20. 
-Giả thuyết đối (Ha): Lọc ở fc = 6 Hz tạo ra sự khác biệt có ý nghĩa thống kê (Delta{Metric} \ 0), giảm báo động giả ở nhóm ADL trong khi vẫn duy trì độ nhạy đạt ngưỡng chấp nhận (Sensitivity >= 95).
+Giả thuyết đối (Ha): Lọc ở fc = 6 Hz tạo ra sự khác biệt có ý nghĩa thống kê, giảm báo động giả ở nhóm ADL trong khi vẫn duy trì độ nhạy đạt ngưỡng chấp nhận (Sensitivity >= 95).
 
 **Tác động kỳ vọng** (kết quả giúp cải thiện điều gì, trong giới hạn nào)
 
