@@ -13,7 +13,7 @@ Thay mỗi `[ĐIỀN ...]` bằng nội dung. Mục không áp dụng ghi `Khôn
 
 **Danh mục dữ liệu** (tệp, định dạng, dung lượng, số bản ghi, số biến)
 
-[ĐIỀN M2: danh mục dữ liệu]
+`4.505` tệp định dạng `.txt` (`2.707` ADL, `1.798` Fall), `15,86` triệu mẫu (`200 Hz`, `22,03` giờ) từ `38` đối tượng (`SA01`–`SA23`, `SE01`–`SE15`), gồm `9` kênh cảm biến (giá trị thô đơn vị `bit`): `ADXL345` (`X`, `Y`, `Z` — gia tốc kế, 13-bit, dải đo 16g), `ITG3200` (`X`, `Y`, `Z` — con quay hồi chuyển, 16-bit, dải đo 2000 độ) và `MMA8451Q` (`X`, `Y`, `Z` — gia tốc kế, 14-bit, dải đo 8g).
 
 **Nguồn gốc** (nơi thu thập, thời gian, cách lấy)
 
@@ -25,13 +25,13 @@ Thay mỗi `[ĐIỀN ...]` bằng nội dung. Mục không áp dụng ghi `Khôn
 
 **Tình trạng ẩn danh** (đã loại định danh nào, ai xác nhận)
 
-[ĐIỀN M2: tình trạng ẩn danh]
+Dữ liệu gốc SisFall đã mã hóa ẩn danh theo mã đối tượng (SA01–SA23, SE01–SE15) và không chứa thông tin định danh cá nhân trực tiếp như họ tên, địa chỉ hay CCCD/mã số định danh.
 
 ## FAIR
 
 **Findable** (định danh, DOI, mô tả)
 
-[ĐIỀN M2: findable]
+Bộ dữ liệu gốc SisFall có định danh học thuật công bố (bài báo Sensors 2017, DOI gốc 10.3390/s17010198)
 
 **Accessible** (cách truy cập, điều kiện)
 
@@ -49,11 +49,12 @@ Thay mỗi `[ĐIỀN ...]` bằng nội dung. Mục không áp dụng ghi `Khôn
 
 **Dữ liệu thiếu** (tỷ lệ theo biến, cơ chế MCAR, MAR, MNAR và căn cứ)
 
-[ĐIỀN M2: dữ liệu thiếu]
+Tỷ lệ giá trị thiếu (NaN/Inf) trên mẫu hợp lệ của 9 kênh cảm biến là 0% (0 giá trị thiếu trên toàn bộ biến/kênh đã kiểm tra)
+Không áp dụng — vì không có dữ liệu thiếu trên các tệp/mẫu hợp lệ sau bước kiểm tra tính toàn vẹn.
 
 **Ngoại lai và lỗi thiết bị** (cách phát hiện và quyết định xử lý)
 
-[ĐIỀN M2: ngoại lai và lỗi thiết bị]
+Lỗi bão hòa cảm biến (MMA8451Q 8g): Phát hiện qua kiểm tra biên độ cực trị (-8.000g / +7.999g) và thống kê độ nhọn (Kurtosis), thấy 24,4% tệp té ngã (438 / 1.798 tệp) bị cắt đỉnh va chạm làm méo xung và Jerk. Quyết định loại bỏ 3 kênh MMA8451Q, giữ 6 kênh (ADXL345 16g và ITG3200 2000 độ).
 
 **Nhật ký làm sạch** (mỗi quy tắc, số bản ghi bị ảnh hưởng)
 
