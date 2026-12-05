@@ -13,17 +13,17 @@ Thay mỗi `[ĐIỀN ...]` bằng nội dung. Mục không áp dụng ghi `Khôn
 
 **Bối cảnh** (thực trạng y tế hoặc kỹ thuật và khoảng trống tri thức)
 
-Các hệ thống phát hiện té ngã dùng cảm biến quán tính (IMU) thường lọc thông thấp ở fc = 20 Hz, dễ giữ lại nhiễu xung từ sinh hoạt hằng ngày (ADL) gây báo động giả. Chưa rõ việc hạ tần số cắt xuống fc = 6 Hz kết hợp biến đổi Yeo-Johnson có giảm được báo động giả mà vẫn giữ vững độ nhạy so với mốc 20 Hz hay không.
+Té ngã gây chấn thương nặng và biến chứng ở người cao tuổi nếu không được phát hiện kịp thời. Các thiết bị đeo phát hiện té ngã thường dùng ngưỡng hoặc cách chọn thông số theo kinh nghiệm nên dễ báo động giả khi sinh hoạt hằng ngày hoặc bỏ sót té ngã nhẹ, đồng thời chưa được kiểm chứng chặt chẽ trên người mới chưa từng gặp trong dữ liệu. Chưa rõ cách xử lý tín hiệu và chọn thông số tối ưu hóa trên tập huấn luyện có cải thiện khả năng phân biệt té ngã với sinh hoạt thường ngày so với mốc thông thường hay không.
 
 **Các bên liên quan** (ai hưởng lợi hoặc chịu tác động)
 
-Người cao tuổi có nguy cơ té ngã, nhân viên y tế, kỹ 
+Người cao tuổi có nguy cơ té ngã, người chăm sóc và nhân viên y tế, cũng như kỹ sư phát triển hệ thống theo dõi chuyển động.
 
 ## Câu hỏi
 
 **Quần thể** (đối tượng và tiêu chí chọn, loại)
 
-Toàn bộ các chuỗi tín hiệu IMU 9 kênh hợp lệ (200 Hz, gắn thắt lưng) từ 38 người tham gia trong bộ dữ liệu chuẩn SisFall, gồm 19 hoạt động ADL và 15 kịch bản té ngã.
+Các bản ghi tín hiệu cảm biến quán tính đeo ở thắt lưng (200 Hz) từ 38 đối tượng trong bộ dữ liệu chuẩn SisFall (23 người trẻ SA, 15 người lớn tuổi SE với SE06 có thử nghiệm té ngã; gồm 19 kịch bản ADL và 15 kịch bản té ngã)
 
 **Can thiệp hoặc phơi nhiễm** (PICO hoặc PECO; phép đo mới nếu là nghiên cứu đo lường)
 
@@ -31,7 +31,7 @@ Quy trình lọc thông thấp ở tần số cắt fc=6Hz, kết hợp tối ư
 
 **So sánh** (nhóm hoặc phương pháp tham chiếu)
 
-Quy trình đối chiếu sử dụng bộ lọc thông thấp tại ngưỡng tiêu chuẩn fc=20Hz (mô hình XGBoost_Baseline_20Hz) đánh giá trên cùng tập kiểm thử.  
+Quy trình đối chiếu sử dụng ngưỡng lọc thông thấp truyền thống f_c = 20 Hz (cùng chuẩn hóa Z-score thông thường / mô hình tham chiếu) đánh giá trên cùng tập kiểm định chéo theo nhóm (Group 5-Fold CV) và tập 10 đối tượng kiểm thử độc lập.
 
 **Kết cục** (biến đo, đơn vị, thời điểm)
 
@@ -45,12 +45,12 @@ Trên bộ dữ liệu SisFall, việc áp dụng bộ lọc thông thấp tại
 
 **Giả thuyết H0 và Ha** (nếu câu hỏi là ước lượng, nêu đại lượng cần ước lượng và ngưỡng chấp nhận)
 
-Giả thuyết không (H0): Không có sự khác biệt có ý nghĩa thống kê về hiệu năng phân loại giữa fc = 6 Hzvà fc = 20  (Delta{Metric} = 0). 
+Giả thuyết không (H0): Không có sự khác biệt có ý nghĩa thống kê về hiệu năng phân loại giữa fc = 6 Hzvà fc = 20. 
 Giả thuyết đối (Ha): Lọc ở fc = 6 Hz tạo ra sự khác biệt có ý nghĩa thống kê (Delta{Metric} \ 0), giảm báo động giả ở nhóm ADL trong khi vẫn duy trì độ nhạy đạt ngưỡng chấp nhận (Sensitivity >= 95).
 
 **Tác động kỳ vọng** (kết quả giúp cải thiện điều gì, trong giới hạn nào)
 
-Xác định ngưỡng lọc tối ưu fc = 6 giúp giảm cảnh báo giả và tiết kiệm tài nguyên tính toán khi triển khai mô hình lên thiết bị đeo nhúng.
+Xác định ngưỡng lọc tối ưu fc = 6 giúp giảm cảnh báo giả và tiết kiệm tài nguyên tính toán khi triển khai mô hình.
 
 ## Tiêu chí đạt
 
