@@ -17,11 +17,11 @@ Thay mỗi `[ĐIỀN ...]` bằng nội dung. Mục không áp dụng ghi `Khôn
 
 **Nguồn gốc** (nơi thu thập, thời gian, cách lấy)
 
-[ĐIỀN M2: nguồn gốc]
+Thu thập bởi nhóm tác giả Angela Sucerquia, José David López và Jesús F. Vargas-Bonilla (công bố năm 2017 trên tạp chí Sensors) bằng thiết bị đeo gắn cố định tại vùng thắt lưng của 38 tình nguyện viên
 
 **Giấy phép và quyền phân phối lại** (giấy phép, DUA; khai cả trong data/manifest.yml)
 
-[ĐIỀN M2: giấy phép và quyền phân phối lại]
+Bộ dữ liệu công bố kèm bài báo Sensors 2017 (10.3390/s17010198) theo giấy phép mở Creative Commons Attribution (CC BY 4.0), cho phép sử dụng, phân tích và phân phối lại phục vụ nghiên cứu/học thuật khi trích dẫn đầy đủ nguồn gốc tác giả và bài báo gốc
 
 **Tình trạng ẩn danh** (đã loại định danh nào, ai xác nhận)
 
@@ -39,11 +39,11 @@ Bộ dữ liệu gốc SisFall có định danh học thuật công bố (bài b
 
 **Interoperable** (định dạng mở, đơn vị, từ điển biến)
 
-[ĐIỀN M2: interoperable]
+Dữ liệu thô lưu dưới dạng văn bản thuần .txt phân tách bằng dấu phẩy (kèm ký tự ; cuối dòng) gồm 9 cột theo thứ tự ADXL345 (X, Y, Z), ITG3200 (X, Y, Z), MMA8451Q (X, Y, Z) ở tần số 200 Hz
 
 **Reusable** (siêu dữ liệu, điều kiện tái sử dụng)
 
-[ĐIỀN M2: reusable]
+Kèm siêu dữ liệu mô tả đối tượng (SA/SE, tuổi, giới tính, cân nặng, chiều cao từ tệp thông tin của SisFall), mã kịch bản (D01–D19, F01–F15)
 
 ## Chất lượng
 
@@ -54,7 +54,7 @@ Không áp dụng — vì không có dữ liệu thiếu trên các tệp/mẫu 
 
 **Ngoại lai và lỗi thiết bị** (cách phát hiện và quyết định xử lý)
 
-Lỗi bão hòa cảm biến (MMA8451Q 8g): Phát hiện qua kiểm tra biên độ cực trị (-8.000g / +7.999g) và thống kê độ nhọn (Kurtosis), thấy 24,4% tệp té ngã (438 / 1.798 tệp) bị cắt đỉnh va chạm làm méo xung và Jerk. Quyết định loại bỏ 3 kênh MMA8451Q, giữ 6 kênh (ADXL345 16g và ITG3200 2000 độ).
+Lỗi bão hòa cảm biến (MMA8451Q 8g): Phát hiện qua kiểm tra biên độ cực trị (-8.000g / +7.999g) và thống kê độ nhọn (Kurtosis), thấy 24,4% tệp té ngã (438 / 1.798 tệp) bị cắt đỉnh va chạm làm méo xung và Jerk. Quyết định loại bỏ 3 kênh MMA8451Q, giữ 6 kênh (ADXL345 16g và ITG3200 2000 ∘/s).
 
 **Nhật ký làm sạch** (mỗi quy tắc, số bản ghi bị ảnh hưởng)
 
