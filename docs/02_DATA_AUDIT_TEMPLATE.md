@@ -35,7 +35,7 @@ Bộ dữ liệu gốc SisFall có định danh học thuật công bố (bài b
 
 **Accessible** (cách truy cập, điều kiện)
 
-[ĐIỀN M2: accessible]
+Truy cập qua kho mã nguồn của nhóm
 
 **Interoperable** (định dạng mở, đơn vị, từ điển biến)
 
