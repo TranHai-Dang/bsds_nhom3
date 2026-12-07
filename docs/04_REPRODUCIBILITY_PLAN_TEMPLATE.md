@@ -13,25 +13,25 @@ Thay mỗi `[ĐIỀN ...]` bằng nội dung. Mục không áp dụng ghi `Khôn
 
 **Quy ước nhánh và commit** (theo CONTRIBUTING hoặc quy ước riêng)
 
-[ĐIỀN M2: quy ước nhánh và commit]
+Theo CONTRIBUTING.md
 
 **Môi trường** (phiên bản Python, tệp khoá phiên bản)
 
-[ĐIỀN M2: môi trường]
+oogle Colab (Python 3.13.18 trên runtime Colab)
 
 **Từ điển dữ liệu** (vị trí và người cập nhật; xem data/data_dictionary.csv)
 
-[ĐIỀN M2: từ điển dữ liệu]
+`data/data_dictionary.csv`
 
 ## Thực thi
 
 **Trình tự chạy** (lệnh và notebook theo thứ tự)
 
-[ĐIỀN M2: trình tự chạy]
+`1_SisFall_Cleaning.ipynb` -> `2_SisFall_EDA.ipynb` -> `3_SisFall_Preprocessing_Model.ipynb`
 
 **Hạt giống ngẫu nhiên** (mặc định 42)
 
-[ĐIỀN M2: hạt giống ngẫu nhiên]
+42
 
 **Kết quả chạy lại trên máy sạch** (ai chạy, ngày, kết quả, khác biệt)
 
