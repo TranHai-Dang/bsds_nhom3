@@ -1,7 +1,7 @@
 datasets: []
 # Ví dụ một mục:
-# - file: data/processed/ten_tep.csv
-#   source: "nơi lấy"
+# - file: sisfall_cleaned_records.pkl
+#   source: "xuất từ 1_SisFall_Cleaning.ipynb, giữ 6 kênh ADXL345 + ITG3200, chia stratified subject-wise 28 Train / 10 Test"
 #   license: "CC BY 4.0"
 #   redistributable: false
 #   synthetic: false
