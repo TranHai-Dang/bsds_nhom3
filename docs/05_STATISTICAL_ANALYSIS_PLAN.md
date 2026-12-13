@@ -45,7 +45,7 @@ Cố định trước tiêu chí đánh giá chính (`F1-Score`, `Sensitivity`, 
 
 **Thay đổi và lý do** (ngày, nội dung, lý do; không sửa đè kế hoạch cũ)
 
-[ĐIỀN M3: thay đổi và lý do]
+Thay đổi phương pháp kiểm định thống kê (loại bỏ ANOVA, chuyển sang kiểm định phi tham số):Nội dung thay đổi: Loại bỏ hoàn toàn kiểm định ANOVA khỏi kế hoạch đánh giá (cả khi so sánh trước/sau tiền xử lý lẫn so sánh giữa các cấu hình cửa sổ/mô hình), thay thế bằng bộ kiểm định phi tham số gồm Kolmogorov–Smirnov (ks_2samp), Wilcoxon signed-rank (khi so sánh 2 điều kiện ghép cặp qua 5 fold GroupKFold) và Friedman test (khi so sánh đồng thời $\ge 3$ điều kiện qua 5 fold).Lý do:Hiểu sai về phạm vi và dạng suy biến của ANOVA: Ban đầu có sự nhầm lẫn khi dự kiến dùng ANOVA trong khi ANOVA vốn thiết kế cho so sánh phương sai từ $k \ge 3$ nhóm độc lập; còn khi áp dụng cho trường hợp $k = 2$ (như trước vs sau scale hoặc so sánh 2 nhánh scaler), one-way ANOVA thực chất suy biến thành two-sample t-test ($F = t^2$).Vi phạm các điều kiện áp dụng cốt lõi kể cả ở trường hợp $k = 2$: (i) Các phép đo qua 5 fold GroupKFold hoặc trước/sau biến đổi trên cùng tập dữ liệu là dữ liệu ghép cặp (paired/blocked) chứ không độc lập; (ii) số lượng fold nhỏ ($n = 5$) và phân phối đặc trưng cảm biến quán tính (SisFall) bị lệch mạnh, đuôi nặng nên không thỏa giả định phân phối chuẩn; (iii) phương sai trước và sau biến đổi không đồng nhất (vi phạm homoscedasticity), khiến thống kê $F$ (và $t$) bị sai lệch. Do đó, sử dụng kiểm định phi tham số (Wilcoxon, Friedman, KS) là bắt buộc để đảm bảo tính chính xác thống kê.
 
 ## Tiêu chí đạt
 
