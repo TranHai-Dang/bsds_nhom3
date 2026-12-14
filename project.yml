@@ -1,5 +1,5 @@
 # Thông tin dự án. Không ghi họ tên, mã số sinh viên hay email ở đây.
-title: "Differentiating Falls From Daily Activity"
+title: "Fall Detection on the SisFall Dataset"
 milestone: M2            # mốc đang làm: M1, M2, M3, M4
 members:                 # mã nội bộ do nhóm đặt
   - id: TV1
