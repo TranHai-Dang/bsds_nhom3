@@ -9,7 +9,7 @@ Mẫu dự án học phần **Thống kê Y sinh và Khoa học Dữ liệu (BSD
 > Sau khi tạo repo nhóm, xoá khối này và thay tiêu đề.
 
 ## 1. Mục tiêu dự án
-Phân biệt té ngã với sinh hoạt hằng ngày (ADL) từ tín hiệu IMU đeo thắt lưng chia độc lập theo đối tượng. Câu hỏi chính: tối ưu tần số lọc và cửa sổ trượt trên tập Train kèm đặc trưng đa miền và chuẩn hóa kháng lệch có nâng F1-Score trên tập Test độc lập so với đường cơ sở hay không?
+Phân biệt té ngã (Fall) với sinh hoạt hằng ngày (ADL) — đồng thời phân loại chi tiết theo phân nhóm hoạt động/té ngã — từ tín hiệu IMU đeo thắt lưng chia độc lập theo đối tượng. Câu hỏi chính: kết hợp cửa sổ đỉnh 5 s, đặc trưng sóng nhỏ Haar-L4 + SPP 4-2-1, chuẩn hóa theo phân phối, lọc đa cộng tuyến ($\vert{}r\vert{} > 0.98$, $210 \rightarrow 177$) và XGBoost có giữ được hiệu năng ổn định trên tập Test độc lập và kiểm chứng xuyên đối tượng (LOSO) hay không.
 
 ## 2. Mô tả dữ liệu
 Bộ dữ liệu SisFall ($200\text{ Hz}$, 38 đối tượng: 23 SA, 15 SE với SE06 có thử nghiệm ngã), 4.505 tệp hợp lệ (2.707 ADL, 1.798 Fall; ~15,86 triệu mẫu). Quy đổi đơn vị vật lý cho 9 kênh, loại 3 kênh MMA8451Q bão hòa ở 24,4% tệp ngã, giữ 6 kênh sạch và chia theo đối tượng (28 Train / 10 Test). Tuân thủ điều khoản học thuật SisFall, không phân phối lại trái phép dữ liệu thô.
@@ -17,7 +17,7 @@ Bộ dữ liệu SisFall ($200\text{ Hz}$, 38 đối tượng: 23 SA, 15 SE vớ
 ## 3. Quy trình làm việc
 Dữ liệu thô → `notebooks/01_cleaning` → `02_eda` → `03_inference` → `reports/`.
 
-Làm sạch, loại kênh bão hòa và chia theo đối tượng trước khi cắt cửa sổ 2s , overlap 50%).Chọn tần số cắt (f_c) và cửa sổ trên tập Train bằng ANOVA F-Test + PSD; trích xuất 15 đặc trưng thời gian, Jerk, phổ (5–30 Hz) và góc nghiêng (0,5 Hz).Chạy RobustScaler + Yeo-Johnson, SelectKBest và SMOTE-Tomek trong Group 5-Fold CV theo F1-Score, rồi đánh giá một lần trên tập Test và phân tích lỗi (D11 vs. F11).
+Dữ liệu thô / đặc trưng 210 chiều → Cắt cửa sổ đỉnh (khảo sát 2–6 s, chốt 5 s) → Lọc tương quan $\vert{}r\vert{} > 0.98$ (177 đặc trưng, loại 33 cột) → Chuẩn hóa theo manifest (StandardScaler, RobustScaler, log1p + RobustScaler fit trên Train/fold) → XGBoost → Báo cáo & bảng kết quả (reports/).Chọn cửa sổ (2–6 s): Đánh giá nhanh XGBoost trên các cửa sổ 2–6 s để chốt 5 s.CV & Ablation (210 vs. 177): StratifiedGroupKFold (5-fold) với XGBoost (weight vs. smote_in_fold trong từng fold), kiểm định Wilcoxon theo đối tượng và bootstrap 95% CI.Hold-out (Train/Test cố định): Fit ColumnTransformer trên Train, áp SMOTE trên toàn bộ Train cho cả nhánh binary và multi-class, đánh giá một lần trên Test nguyên bản và lưu mô hình (.json).LOSO (kiểm chứng xuyên đối tượng): LeaveOneGroupOut với ColumnTransformer fit trong từng fold và compute_sample_weight("balanced") (không SMOTE để tránh nội suy chéo giữa các đối tượng lạ).
 
 ## 4. Cài đặt và thực thi
 Cần Python 3.12 trở lên và Git (hoặc dùng GitHub Codespaces). Chạy được trên Windows, macOS, Linux.
@@ -33,7 +33,11 @@ python run.py report      # sinh báo cáo tiến độ
 Kết quả mỗi mục kiểm tra là `ĐẠT`, `LỖI` hoặc `CHƯA KIỂM TRA`.
 
 ## 5. Giới hạn của nghiên cứu
-[ĐIỀN M4: cỡ mẫu, sai lệch dữ liệu, phạm vi áp dụng]
+Lệch phân bố lớp (15.97x ở group_map, 2.80x ở nhị phân): Các nhóm ít mẫu (BHF, LHF: 90 mẫu) dễ chịu ảnh hưởng của SMOTE ở train/hold-out; LOSO giữ trọng số cân bằng để tránh nội suy chéo.
+
+Biến thiên giữa đối tượng ở LOSO: Dáng đi, biên độ va chạm và số ca ngã khác nhau giữa từng người làm điểm OOF gộp không phản ánh hết các ca biên (n_fn, n_fp).
+
+Phạm vi cảm biến đeo thắt lưng: Chưa kiểm chứng cho vị trí đeo khác (cổ tay, túi quần/áo), môi trường tự do ngoài đời thực.
 
 ---
 
