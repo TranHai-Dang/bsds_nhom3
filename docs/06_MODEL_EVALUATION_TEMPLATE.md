@@ -33,7 +33,7 @@ Kiểm tra phân phối & tương quan: Đối chiếu ma trận nhầm lẫn v�
 
 **Hiệu chuẩn** (với mô hình dự báo xác suất; nếu không có, ghi Không áp dụng và lý do)
 
-Chưa báo cáo đường cong hiệu chuẩn (reliability diagram / Brier score / ECE) cho xác suất đầu ra của XGBoost sau SMOTE hoặc sample_weight; vì vậy chưa coi xác suất dự báo là hiệu chuẩn tốt cho phân tầng nguy cơ trực tiếp
+Không áp dụng — không có mô hình dự báo xác suất.
 
 **Hệ quả của sai lầm** (âm tính giả, dương tính giả hoặc sai số đo trong bối cảnh lâm sàng)
 
