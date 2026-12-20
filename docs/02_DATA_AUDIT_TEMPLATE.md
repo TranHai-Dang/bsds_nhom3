@@ -58,7 +58,11 @@ Lỗi bão hòa cảm biến (MMA8451Q 8g): Phát hiện qua kiểm tra biên đ
 
 **Nhật ký làm sạch** (mỗi quy tắc, số bản ghi bị ảnh hưởng)
 
-[ĐIỀN M3: nhật ký làm sạch]
+Kiểm tra toàn vẹn và làm sạch cơ bản: Xử lý trên 4.505 tệp hợp lệ (0 giá trị thiếu trên 9 kênh gốc); áp dụng nan_to_num ở bước nạp ma trận để phòng lỗi số học.
+
+Loại kênh bão hòa: Bỏ 3 kênh MMA8451Q (bão hòa ở 438 / 1.798 tệp Fall, 24,4%), giữ lại 6 kênh ADXL345 và ITG3200.
+
+Loại bỏ kịch bản không sử dụng: Loại bỏ các tệp thuộc mã hoạt động D14, D17 và D19 khỏi tập dữ liệu phân tích
 
 ## Tiêu chí đạt
 
