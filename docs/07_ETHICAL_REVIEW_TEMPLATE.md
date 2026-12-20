@@ -27,16 +27,19 @@ Thấp — dữ liệu gốc đã được ẩn danh theo mã đối tượng (S
 
 **Riêng tư và bảo mật** (biện pháp đã thực hiện theo quy định áp dụng)
 
-[ĐIỀN M4: riêng tư và bảo mật]
+Kho lưu trữ mã nguồn và tài liệu giữ ở chế độ Private; không đẩy dữ liệu thô SisFall, tệp đặc trưng chứa thông tin phân nhóm cá nhân nhạy cảm, thông tin đăng nhập hay khóa API lên GitHub.
+
+Chỉ giữ khóa nhóm ẩn danh (subject_id) phục vụ chia tách độc lập theo đối tượng (StratifiedGroupKFold, hold-out, LeaveOneGroupOut) và bootstrap cấp đối tượng; không bổ sung siêu dữ liệu nhân khẩu học định danh.
 
 **Công bằng và sai lệch** (kết quả theo phân nhóm, giới hạn cỡ mẫu phân nhóm)
 
-[ĐIỀN M4: công bằng và sai lệch]
+Phân bố trên tập Train cửa sổ 5 s (5.117 mẫu) lệch rõ giữa các nhóm: nhị phân lệch $2.80\times$ (ADL: 3.769 vs. Fall: 1.348) và group_map lệch $15.97\times$ (W: 1.437 vs. BHF/LHF: 90 mẫu mỗi nhóm).Không kết luận tính công bằng hay độ tin cậy theo phân nhóm nhỏ (đặc biệt BHF, LHF và từng cá thể ở LOSO) chỉ từ chỉ số gộp; cần báo cáo kèm khoảng tin cậy 95% theo đối tượng và kiểm đếm lỗi n_fn, n_fp.SMOTE dùng trong fold/train cho CV và hold-out có thể làm méo phân phối cục bộ ở lớp hiếm; riêng LOSO giữ compute_sample_weight("balanced") không SMOTE để giảm rủi ro nội suy chéo giữa các đối tượng chưa thấy.
 
 **An toàn khi triển khai** (vai trò hỗ trợ, giám sát của người chuyên môn)
 
-[ĐIỀN M4: an toàn khi triển khai]
+ệ thống XGBoost 177 đặc trưng chỉ mang tính hỗ trợ cảnh báo/nghiên cứu, không thay thế chẩn đoán y khoa, đánh giá nguy cơ té ngã lâm sàng hay quy trình cấp cứu trực tiếp.
 
+Chưa có đánh giá hiệu chuẩn xác suất (Brier score/ECE), độ trễ thời gian thực, bộ nhớ biên hay kiểm chứng ngoài môi trường phòng thí nghiệm/vị trí đeo thắt lưng
 ## Tiêu chí đạt
 
 - Phần A hoàn thành trước khi phân tích dữ liệu về người.
